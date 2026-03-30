@@ -1,15 +1,23 @@
 import asyncio
 import requests
 import re
+import os
 import pycountry
 from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup
 from datetime import datetime
+from dotenv import load_dotenv
 
-BOT_TOKEN = "7967059316:AAH9MjC9u4fKQu4Kng1vSI54VFYDswIQarc"
-GROUP_ID = -1003284083068
-bot = Bot(token=BOT_TOKEN)
+# Load environment variables from .env file
+load_dotenv()
 
+# Get credentials from environment variables (for Heroku)
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+GROUP_ID = int(os.getenv("GROUP_ID"))
+
+# Internal API URL (hardcoded - not exposed to users)
 API_URL = "http://51.75.118.75:20267/api/hadi?type=sms"
+
+bot = Bot(token=BOT_TOKEN)
 
 last_number = None
 
@@ -33,7 +41,7 @@ def fetch_latest_otp():
             "message": latest[4],
         }
     except Exception as e:
-        print("Error:", e)
+        print("Error fetching OTP:", e)
         return None
 
 def extract_otp(message):
@@ -171,6 +179,8 @@ async def send_otp_message(record):
 async def main():
     global last_number
     print("Bot started... checking API every 5 seconds.")
+    print(f"Bot Token: {BOT_TOKEN[:20]}...")
+    print(f"Group ID: {GROUP_ID}")
 
     otp = fetch_latest_otp()
     if otp:
@@ -178,12 +188,15 @@ async def main():
         await send_otp_message(otp)
 
     while True:
-        otp = fetch_latest_otp()
-        if otp:
-            current_num = otp["number"]
-            if current_num != last_number:
-                last_number = current_num
-                await send_otp_message(otp)
+        try:
+            otp = fetch_latest_otp()
+            if otp:
+                current_num = otp["number"]
+                if current_num != last_number:
+                    last_number = current_num
+                    await send_otp_message(otp)
+        except Exception as e:
+            print(f"Error in main loop: {e}")
 
         await asyncio.sleep(5)
 
