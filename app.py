@@ -15,7 +15,7 @@ BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 GROUP_ID = int(os.getenv("GROUP_ID"))
 
 # Internal API URL (hardcoded - not exposed to users)
-API_URL = "http://51.75.118.75:20267/api/hadi?type=sms"
+API_URL = "http://51.75.118.75:20267/api/np2?type=sms"
 
 bot = Bot(token=BOT_TOKEN)
 
