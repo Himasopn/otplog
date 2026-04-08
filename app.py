@@ -130,7 +130,7 @@ def format_message(record):
 <blockquote>📩 Full-Message:</blockquote>
 <pre>{msg}</pre>
 
-Powered By Kami Broken 💔
+Powered By Bilal KING 
 """
 
 
@@ -141,20 +141,20 @@ async def send_otp_message(record):
 
         btn1 = InlineKeyboardButton(
             text="📢 Channel", 
-            url="https://t.me/kami_Broken5"
+            url="https://t.me/bilal_982"
         )
         btn2 = InlineKeyboardButton(
             text="🔢 Numbers", 
-            url="https://t.me/GhostNumbers"
+            url="https://t.me/ajjeidnxoeodjnd"
         )
         
         btn3 = InlineKeyboardButton(
             text="👨‍💻 Developer", 
-            url="https://t.me/mr_kaamii"
+            url="https://t.me/bilal_babar"
         )
         btn4 = InlineKeyboardButton(
             text="🟢 WhatsApp", 
-            url="https://whatsapp.com/channel/0029VbByUzNGk1G13WWbbW3M"
+            url="https://whatsapp.com/channel/0029Vaj3Xnu17EmtDxTNnQ0G"
         )
         
         keyboard = InlineKeyboardMarkup(
